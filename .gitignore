@@ -1,0 +1,3 @@
+progress*.json*
+.env*
+node_modules/
