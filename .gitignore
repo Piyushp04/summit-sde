@@ -1,3 +1,9 @@
 progress*.json*
 .env*
 node_modules/
+
+voicekit/model/
+voicekit/*.wav
+voicekit/__pycache__/
+.venv/
+.cache/

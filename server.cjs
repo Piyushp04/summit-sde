@@ -1,6 +1,6 @@
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path')
 process.chdir(__dirname)
-const port=Number(process.env.PLAN_PORT||4317),file=port===4317?'progress.json':'../work/test.json'
+const port=Number(process.env.PLAN_PORT||4317),file=port===4317?'progress.json':'progress-test.json'
 let s=fs.existsSync(file)?JSON.parse(fs.readFileSync(file)):{start:null,days:{},running:null,rev:0}
 const date=()=>new Date().toLocaleDateString('sv-SE')
 const index=()=>s.start?1+Math.round((Date.parse(date())-Date.parse(s.start))/86400000):1
@@ -16,15 +16,39 @@ function stop(now){
 }
 function expire(){if(s.running&&Date.now()>=s.running.until){stop(Date.now());save()}}
 setInterval(expire,1000)
-const files={'/':'index.html','/app.js':'app.js','/plan.js':'plan.js','/style.css':'style.css','/ridge.svg':'ridge.svg'}
+const files={'/':'index.html','/app.js':'app.js','/plan.js':'plan.js','/style.css':'style.css','/ridge.svg':'ridge.svg','/skyline.png':'skyline.png'}
+let synthesizing=false
 http.createServer(async(req,res)=>{
  const host=req.headers.host
  res.setHeader('Cache-Control','no-store')
  const fail=()=>{res.writeHead(400);res.end('Invalid request')}
  if(!['127.0.0.1:'+port,'localhost:'+port].includes(host))return fail()
  const url=req.url.split('?')[0]
+ if(/^\/mochi\/\d{1,2}\.wav$/.test(url)&&req.method==='GET'){
+ const file=path.join(__dirname,url.slice(1))
+ if(!fs.existsSync(file))return fail()
+ res.setHeader('Content-Type','audio/wav')
+ return res.end(fs.readFileSync(file))
+ }
  if(Object.hasOwn(files,url)&&req.method==='GET'){
- const f=files[url];res.setHeader('Content-Type',({'html':'text/html','js':'text/javascript','css':'text/css','svg':'image/svg+xml'})[f.split('.')[1]]+'; charset=utf-8');return res.end(fs.readFileSync(f))}
+ const f=files[url];res.setHeader('Content-Type',({'html':'text/html','js':'text/javascript','css':'text/css','svg':'image/svg+xml','png':'image/png'})[f.split('.')[1]]+'; charset=utf-8');return res.end(fs.readFileSync(f))}
+ if(url==='/say'){
+ if(req.method!=='POST'||req.headers.origin!=='http://'+host||req.headers['content-type']!=='text/plain')return fail()
+ let text=''
+ for await(const chunk of req){text+=chunk;if(text.length>180)return fail()}
+ if(!/[a-z]/i.test(text))return fail()
+ if(synthesizing){res.writeHead(429);return res.end()}
+ synthesizing=true
+ const job=require('node:child_process').execFile(process.execPath,['say.mjs'],{
+ cwd:path.resolve(__dirname,'voicekit'),windowsHide:true,encoding:'buffer',timeout:120000,maxBuffer:5000000
+ },(error,bytes)=>{
+  synthesizing=false
+  if(error||bytes.toString('ascii',0,4)!=='RIFF'){res.writeHead(500);return res.end()}
+  res.setHeader('Content-Type','audio/wav');res.end(bytes)
+ })
+ job.stdin.on('error',()=>{});job.stdin.end(text)
+ return
+ }
  if(url!='/state')return fail()
  try{
  if(req.method==='POST'){
@@ -49,3 +73,4 @@ http.createServer(async(req,res)=>{
  res.end(JSON.stringify({...s,today:index(),date:date()}))
  }catch(e){console.error(e);fail()}
 }).listen(port,'127.0.0.1',()=>console.log('Summit at http://127.0.0.1:'+port))
+
