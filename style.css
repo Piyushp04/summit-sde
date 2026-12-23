@@ -277,3 +277,90 @@ body:not(.mini) #ring{margin-top:16px}
 .sayBox button{background:#483255}
 .sayBox small{width:100%;color:#ffd5b0}
 .sayBox small:empty{display:none}
+
+.taskPick{margin:-3px 0 15px 39px;border-left:2px solid #8f83e6;padding:2px 10px;color:#e0dcfa;font-size:13px;line-height:1.5}
+.taskPick summary{cursor:pointer;color:#c8bbff;font-weight:600}
+.taskPick summary:hover,.taskPick a:hover{color:#ffcf93}
+.pickLinks{display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px}
+.pickLinks b{color:#b5aecf;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.pickLinks a{color:#bbbfff;display:inline-flex;gap:4px;font-size:13px;overflow-wrap:anywhere}
+.pickLinks svg{height:13px;width:13px;flex:none}
+.promptPick{display:block;margin-bottom:5px}
+.taskPick[open] summary{margin-bottom:6px}
+@media(max-width:520px){.taskPick{margin-left:26px}}
+
+﻿.calStrip,.dsaHead,.calKey{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.calStrip{margin:12px 0 18px;font-size:14px}
+.calStrip button,.calHero button{padding:8px 14px;background:#302840;border:1px solid #554467;border-radius:22px;color:#ffcfdd}
+.dsaBox{border-top:1px solid #4c405e;margin-top:16px;padding-top:22px;scroll-margin-top:100px}
+.dsaHead h2{margin:0}.dsaHead b,.dsaBox summary{color:#c9b9ff;font-size:13px}
+.dsaBox .bar{margin:14px 0}.dsaBox p,.problemRow small{font-size:13px;color:#c0bbd0;line-height:1.55}
+.problemRow{display:flex;align-items:flex-start;padding:14px 0;gap:12px;border-top:1px solid #37334a}
+.problemRow input{width:19px;height:19px;flex:none;accent-color:#ab93ff;cursor:pointer}
+.problemRow a{font-weight:600;padding:5px 0;color:#f7f2ff;text-decoration:none}
+.problemRow a svg{width:14px;height:14px;flex:none}
+.problemRow details{padding:0;border:0;background:transparent;margin:0}
+.problemRow summary{display:list-item;padding:4px 0;font-weight:500;cursor:pointer}
+.problemRow summary:after{display:none}.problemRow details a{color:#cabfff;font-size:13px}
+.problemRow input:checked+div>a{color:#92e1ce}
+.lvlEasy{color:#90e7ce}.lvlMedium{color:#ffce8d}.lvlHard{color:#ff95ae}
+.sCalendar{padding:24px 0}.calHero{display:flex;position:relative;align-items:center;justify-content:space-between;padding:24px 5% 0;background:linear-gradient(118deg,#322647,#64436d 65%,#ce7d94);border-radius:24px;overflow:hidden}
+.calHero>div{padding-bottom:24px;z-index:1}.calHero strong{color:#ffd6da;font-size:12px;letter-spacing:2px}.calHero h1{font-size:clamp(26px,4vw,46px);margin:8px 0}.calHero p{margin:0 0 14px;color:#f6e6fa}
+.calHero svg{width:32%;height:auto;align-self:flex-end;max-width:280px;stroke:none;fill:none}
+.calKey{margin:18px 0;font-size:13px;color:#ccc6de;justify-content:flex-start;gap:8px 20px}.calKey span:first-child{color:#ff8594}.calKey span:nth-child(2),.calKey span:nth-child(3){color:#86ead7}
+.months{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.months section{padding:20px;border-radius:20px;background:#1c1c31;border:1px solid #39334f}
+.months h2{color:#ffccd9;font-size:19px;margin:0 0 16px}
+.dates{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+.dates>b{font-size:11px;color:#bab1cc;padding-bottom:5px}
+.dates button{position:relative;height:54px;display:flex;flex-direction:column;gap:1px;border-radius:10px;background:#282640;color:#f3efff;font-size:15px}
+.dates small{font-size:10px;color:#c7b7e8;min-height:13px}.dates button:disabled{opacity:1;background:#212036;color:#9992ad}
+.dates button.now{outline:2px solid #ffc298;background:#5e3d57;color:white}.dates .school:hover{background:#53406b}
+.dates em{position:absolute;bottom:0;right:4px;font:9px sans-serif;color:#83f1d7}
+.dates .passed:before,.dates .passed:after{position:absolute;content:"";background:#ff4a60;border-radius:90% 10% 70% 20%;height:4px;width:75%;max-width:46px;transform:rotate(-43deg);opacity:.94;pointer-events:none}
+.dates .passed:after{transform:rotate(46deg);height:3px}
+@media(max-width:970px){.months{grid-template-columns:1fr}header nav{gap:10px}}
+@media(max-width:760px){header nav button svg{display:none}header nav{font-size:12px;gap:5px;width:100%;order:3;justify-content:space-between}header .wrap{height:auto;flex-wrap:wrap;padding-top:12px}.calHero svg{width:40%;position:absolute;right:-12px;bottom:0}.calHero>div{max-width:70%}.calHero p{font-size:12px}.months section{padding:12px}.dates{gap:3px}.dates small{font-size:9px}.calStrip button{font-size:12px;padding:7px 9px}}
+.calNav{display:flex;justify-content:center;gap:12px;margin-top:16px}
+.calNav button{background:#342d49;border-radius:20px;padding:6px 18px;color:#ffd3e2;font-size:18px}
+.dates .school:disabled{cursor:default;opacity:1;color:#eeeafb;background:#282640}
+.dates .now:disabled{background:#563755;color:#ffd9bc}
+.dates .day-study:disabled{background:#174541;color:#c6fff0;display:flex;margin:0;gap:0}
+.dates .day-study small{color:#74ffd2;font:bold 21px/1 sans-serif}
+.dates button.passed strong{opacity:.78}
+.calHero svg path{stroke-width:inherit}
+.calHero svg{stroke-width:0}
+.calHero svg g[stroke]{stroke-width:3}
+
+﻿.carryBox{margin:0 0 21px;padding:16px;border-radius:16px;border:1px solid #574356;background:linear-gradient(125deg,#302438,#1e1c32)}
+.carryTitle{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.carryTitle h2{margin:0;font-size:18px}.carryTitle span{color:#ffc69f;font-size:13px}
+.carryBox p,.carryText{color:#d7cee4;font-size:13px;line-height:1.55}
+.carryBox details{margin:0;padding:0;background:none;border:none;min-width:0}
+.carryBox summary{cursor:pointer;display:list-item;padding:9px 0;font-size:14px;line-height:1.5;color:#ffe0cb;font-weight:600}
+.carryBox summary:after{display:none}
+.carryBox .carryGroup{border-top:1px solid #51415a;border-radius:0}
+.carryItem{display:flex;gap:10px;align-items:flex-start}
+.carryItem input{margin:12px 0 0;width:18px;height:18px;flex:none;accent-color:#ffb999;cursor:pointer}
+.carryItem summary{color:#f8f4ff}.carryItem small{display:block;color:#c2bad9;font-size:12px;font-weight:400}
+.carryItem .study,.carryItem .taskPick{margin:10px 0}
+.carryJump{color:#ffcaac;font-size:13px;margin:10px 0 15px}
+
+article .dsaBox,.carryItem .dsaBox{margin:8px 0 16px 38px;padding:12px 14px;background:#23233b;border:1px solid #45405b;border-radius:14px}
+.carryItem .dsaBox{margin-left:0}
+.dsaBox .dsaHead h2{font-size:15px}
+.dsaBox .problemRow:last-child{padding-bottom:0}
+.dsaBox .problemRow input{margin:2px 0 0}
+.dsaBox .problemRow summary{color:#c9b9ff;font-size:13px}
+article .sub{flex-wrap:wrap}
+@media(max-width:550px){article .dsaBox{margin-left:0;padding:12px}.dsaBox .problemRow{gap:8px}}
+
+.lessonStart{margin:0 0 14px 39px;padding:15px 17px;font-size:14px;line-height:1.6;color:#eceafa;border:1px solid #4d4567;border-radius:14px;background:linear-gradient(115deg,#302a49,#222338)}
+.lessonStart>small{color:#ffbcab;font-weight:700;font-size:11px;letter-spacing:1.3px}
+.lessonStart h3{margin:4px 0;font-size:17px}.lessonStart p{margin:7px 0 10px;color:#e1deed;font-size:14px}
+.lessonStart strong{color:#ffcdad}.lessonStart details{background:none;border:none;padding:0;margin:4px 0}
+.lessonStart details summary,.lessonStart button{padding:4px 0;display:list-item;text-align:left;font-size:13px;color:#cfbbff;cursor:pointer}
+.lessonStart button{display:block;color:#aadbd7}.routeLesson{flex:1;min-width:0;text-align:left}
+.route .routeLesson small{display:block;font-size:12px;color:#bdb5d2;line-height:1.5;width:auto;margin-top:3px}
+.carryItem .lessonStart{margin-left:0}
+@media(max-width:550px){.lessonStart{margin-left:0;padding:12px}}
